@@ -1,16 +1,16 @@
 %option noyywrap
 
+LETRA [A-Z]
 DIGITO [0-9]
-IDENTIFICADOR [A-Z][0-9]*
 SIMBOLO [(),=]
 
 %%
 dibujar|linea|redondo|asignar|fin   {printf("%s Palabra Reservada \n", yytext);}
-{IDENTIFICADOR}                     {printf("%s Identificador\n", yytext);}
+[LETRA][DIGITO]*                    {printf("%s Identificador\n", yytext);}
 {DIGITO}+                           {printf("%s Constante Entera\n", yytext);}
 {SIMBOLO}                           {printf("%s Simbolo\n", yytext);}
-[ \t\n]+          /* Para Ignorar Espacios en Blanco*/
-.                                    {printf("%s Caracter Invalido\n", yytext);}
+[ \t\n]+                            /* Para Ignorar Espacios en Blanco*/
+.                                   {printf("%s Caracter Invalido\n", yytext);}
 
 %%
 
