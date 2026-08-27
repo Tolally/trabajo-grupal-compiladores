@@ -1,5 +1,5 @@
 
-#line 2 "lex.yy.c"
+#line 3 "lex.yy.c"
 
 #define  YY_INT_ALIGNED short int
 
@@ -467,7 +467,7 @@ int yy_flex_debug = 0;
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
 #line 1 "testing.l"
-#line 470 "lex.yy.c"
+#line 471 "lex.yy.c"
 
 #define INITIAL 0
 
@@ -686,7 +686,7 @@ YY_DECL
 	{
 #line 7 "testing.l"
 
-#line 689 "lex.yy.c"
+#line 690 "lex.yy.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -779,7 +779,7 @@ YY_RULE_SETUP
 #line 15 "testing.l"
 ECHO;
 	YY_BREAK
-#line 782 "lex.yy.c"
+#line 783 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1788,7 +1788,7 @@ void yyfree (void * ptr )
 
 
 int main( int argc, char* argv[]){
-    printf("Ingresa tu palagra:\n");
+    printf("Ingresa tu palabra:\n");
     while (yylex() != 0){
     }
     return 0;

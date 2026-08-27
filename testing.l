@@ -15,7 +15,7 @@ dibujar|linea|redondo|asignar|fin   {printf("%s Palabra Reservada \n", yytext);}
 %%
 
 int main( int argc, char* argv[]){
-    printf("Ingresa tu palagra:\n");
+    printf("Ingresa tu palabra:\n");
     while (yylex() != 0){
     }
     return 0;
