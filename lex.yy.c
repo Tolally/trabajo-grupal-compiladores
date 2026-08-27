@@ -1,5 +1,5 @@
 
-#line 3 "lex.yy.c"
+#line 2 "lex.yy.c"
 
 #define  YY_INT_ALIGNED short int
 
@@ -354,8 +354,8 @@ static void yynoreturn yy_fatal_error ( const char* msg  );
 	(yy_hold_char) = *yy_cp; \
 	*yy_cp = '\0'; \
 	(yy_c_buf_p) = yy_cp;
-#define YY_NUM_RULES 7
-#define YY_END_OF_BUFFER 8
+#define YY_NUM_RULES 8
+#define YY_END_OF_BUFFER 9
 /* This struct is not used in this scanner,
    but its presence is necessary. */
 struct yy_trans_info
@@ -363,12 +363,12 @@ struct yy_trans_info
 	flex_int32_t yy_verify;
 	flex_int32_t yy_nxt;
 	};
-static const flex_int16_t yy_accept[39] =
+static const flex_int16_t yy_accept[41] =
     {   0,
-        0,    0,    8,    6,    5,    5,    4,    3,    2,    6,
-        6,    6,    6,    6,    5,    3,    2,    0,    0,    0,
-        0,    0,    0,    0,    1,    0,    0,    0,    0,    0,
-        0,    0,    0,    0,    0,    0,    0,    0
+        0,    0,    9,    7,    6,    6,    4,    3,    2,    5,
+        5,    5,    5,    5,    5,    6,    3,    5,    2,    5,
+        5,    5,    5,    5,    5,    5,    1,    5,    5,    5,
+        5,    5,    5,    5,    5,    5,    5,    5,    5,    0
     } ;
 
 static const YY_CHAR yy_ec[256] =
@@ -382,11 +382,11 @@ static const YY_CHAR yy_ec[256] =
         4,    1,    1,    1,    6,    6,    6,    6,    6,    6,
         6,    6,    6,    6,    6,    6,    6,    6,    6,    6,
         6,    6,    6,    6,    6,    6,    6,    6,    6,    6,
-        1,    1,    1,    1,    1,    1,    7,    8,    1,    9,
+        1,    1,    1,    1,    1,    1,    7,    8,    9,   10,
 
-       10,   11,   12,    1,   13,   14,    1,   15,    1,   16,
-       17,    1,    1,   18,   19,    1,   20,    1,    1,    1,
-        1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
+       11,   12,   13,    9,   14,   15,    9,   16,    9,   17,
+       18,    9,    9,   19,   20,    9,   21,    9,    9,    9,
+        9,    9,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
@@ -403,50 +403,53 @@ static const YY_CHAR yy_ec[256] =
         1,    1,    1,    1,    1
     } ;
 
-static const YY_CHAR yy_meta[21] =
+static const YY_CHAR yy_meta[22] =
+    {   0,
+        1,    1,    1,    1,    2,    2,    2,    2,    2,    2,
+        2,    2,    2,    2,    2,    2,    2,    2,    2,    2,
+        2
+    } ;
+
+static const flex_int16_t yy_base[42] =
+    {   0,
+        0,    0,   57,   58,   20,   22,   58,   51,   50,   34,
+        0,   39,   38,   37,   39,   24,   44,    0,   43,   33,
+       38,   28,   27,   33,   29,   20,    0,   29,   21,   21,
+       22,   29,   18,   27,   26,   22,   12,   11,   11,   58,
+       26
+    } ;
+
+static const flex_int16_t yy_def[42] =
+    {   0,
+       40,    1,   40,   40,   40,   40,   40,   41,   41,   41,
+       41,   41,   41,   41,   41,   40,   41,   41,   41,   41,
+       41,   41,   41,   41,   41,   41,   41,   41,   41,   41,
+       41,   41,   41,   41,   41,   41,   41,   41,   41,    0,
+       40
+    } ;
+
+static const flex_int16_t yy_nxt[80] =
+    {   0,
+        4,    5,    6,    7,    8,    9,   10,   11,   11,   12,
+       11,   13,   11,   11,   11,   14,   11,   11,   15,   11,
+       11,   16,   16,   16,   16,   16,   16,   18,   27,   27,
+       27,   39,   38,   37,   36,   27,   35,   34,   33,   32,
+       31,   30,   29,   28,   27,   26,   25,   19,   17,   24,
+       23,   22,   21,   20,   19,   17,   40,    3,   40,   40,
+       40,   40,   40,   40,   40,   40,   40,   40,   40,   40,
+       40,   40,   40,   40,   40,   40,   40,   40,   40
+    } ;
+
+static const flex_int16_t yy_chk[80] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
-        1,    1,    1,    1,    1,    1,    1,    1,    1,    1
-    } ;
-
-static const flex_int16_t yy_base[39] =
-    {   0,
-        0,    0,   55,   56,   19,   21,   56,   49,   48,   33,
-       38,   37,   36,   38,   23,   42,   41,   32,   36,   27,
-       26,   32,   28,   19,   56,   28,   20,   20,   21,   27,
-       17,   25,   24,   21,   11,   10,   10,   56
-    } ;
-
-static const flex_int16_t yy_def[39] =
-    {   0,
-       38,    1,   38,   38,   38,   38,   38,   38,   38,   38,
-       38,   38,   38,   38,   38,   38,   38,   38,   38,   38,
-       38,   38,   38,   38,   38,   38,   38,   38,   38,   38,
-       38,   38,   38,   38,   38,   38,   38,    0
-    } ;
-
-static const flex_int16_t yy_nxt[77] =
-    {   0,
-        4,    5,    6,    7,    8,    9,   10,    4,   11,    4,
-       12,    4,    4,    4,   13,    4,    4,   14,    4,    4,
-       15,   15,   15,   15,   15,   15,   25,   25,   25,   37,
-       36,   35,   34,   25,   33,   32,   31,   30,   29,   28,
-       27,   26,   25,   24,   23,   17,   16,   22,   21,   20,
-       19,   18,   17,   16,   38,    3,   38,   38,   38,   38,
-       38,   38,   38,   38,   38,   38,   38,   38,   38,   38,
-       38,   38,   38,   38,   38,   38
-    } ;
-
-static const flex_int16_t yy_chk[77] =
-    {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
-        1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
-        5,    5,    6,    6,   15,   15,   37,   36,   35,   34,
-       33,   32,   31,   30,   29,   28,   27,   26,   24,   23,
-       22,   21,   20,   19,   18,   17,   16,   14,   13,   12,
-       11,   10,    9,    8,    3,   38,   38,   38,   38,   38,
-       38,   38,   38,   38,   38,   38,   38,   38,   38,   38,
-       38,   38,   38,   38,   38,   38
+        1,    5,    5,    6,    6,   16,   16,   41,   39,   38,
+       37,   36,   35,   34,   33,   32,   31,   30,   29,   28,
+       26,   25,   24,   23,   22,   21,   20,   19,   17,   15,
+       14,   13,   12,   10,    9,    8,    3,   40,   40,   40,
+       40,   40,   40,   40,   40,   40,   40,   40,   40,   40,
+       40,   40,   40,   40,   40,   40,   40,   40,   40
     } ;
 
 static yy_state_type yy_last_accepting_state;
@@ -464,7 +467,7 @@ int yy_flex_debug = 0;
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
 #line 1 "testing.l"
-#line 468 "lex.yy.c"
+#line 470 "lex.yy.c"
 
 #define INITIAL 0
 
@@ -681,9 +684,9 @@ YY_DECL
 		}
 
 	{
-#line 7 "testing.l"
+#line 8 "testing.l"
 
-#line 687 "lex.yy.c"
+#line 689 "lex.yy.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -710,13 +713,13 @@ yy_match:
 			while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 				{
 				yy_current_state = (int) yy_def[yy_current_state];
-				if ( yy_current_state >= 39 )
+				if ( yy_current_state >= 41 )
 					yy_c = yy_meta[yy_c];
 				}
 			yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
 			++yy_cp;
 			}
-		while ( yy_base[yy_current_state] != 56 );
+		while ( yy_base[yy_current_state] != 58 );
 
 yy_find_action:
 		yy_act = yy_accept[yy_current_state];
@@ -742,41 +745,46 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 8 "testing.l"
+#line 9 "testing.l"
 {printf("%s Palabra Reservada \n", yytext);}
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 9 "testing.l"
+#line 10 "testing.l"
 {printf("%s Identificador\n", yytext);}
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 10 "testing.l"
+#line 11 "testing.l"
 {printf("%s Constante Entera\n", yytext);}
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 11 "testing.l"
+#line 12 "testing.l"
 {printf("%s Simbolo\n", yytext);}
 	YY_BREAK
 case 5:
-/* rule 5 can match eol */
 YY_RULE_SETUP
-#line 12 "testing.l"
-/* Para Ignorar Espacios en Blanco*/
+#line 14 "testing.l"
+{printf("%s Error Lexico (Palabra invalida)\n", yytext);}
 	YY_BREAK
 case 6:
+/* rule 6 can match eol */
 YY_RULE_SETUP
-#line 13 "testing.l"
-{printf("%s Entrada Invalida\n", yytext);}
+#line 15 "testing.l"
+/* Para Ignorar Espacios en Blanco*/
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 15 "testing.l"
+#line 16 "testing.l"
+{printf("%s Entrada Invalida\n", yytext);}
+	YY_BREAK
+case 8:
+YY_RULE_SETUP
+#line 18 "testing.l"
 ECHO;
 	YY_BREAK
-#line 780 "lex.yy.c"
+#line 787 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1073,7 +1081,7 @@ static int yy_get_next_buffer (void)
 		while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 			{
 			yy_current_state = (int) yy_def[yy_current_state];
-			if ( yy_current_state >= 39 )
+			if ( yy_current_state >= 41 )
 				yy_c = yy_meta[yy_c];
 			}
 		yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
@@ -1101,11 +1109,11 @@ static int yy_get_next_buffer (void)
 	while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 		{
 		yy_current_state = (int) yy_def[yy_current_state];
-		if ( yy_current_state >= 39 )
+		if ( yy_current_state >= 41 )
 			yy_c = yy_meta[yy_c];
 		}
 	yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
-	yy_is_jam = (yy_current_state == 38);
+	yy_is_jam = (yy_current_state == 40);
 
 		return yy_is_jam ? 0 : yy_current_state;
 }
@@ -1781,13 +1789,16 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 15 "testing.l"
+#line 18 "testing.l"
 
 
 int main( int argc, char* argv[]){
-    printf("Ingresa tu palabra:\n");
+    printf("   Analizador Lexico - Lenguaje BLOCK   \n");
+    printf("Ingresa tus instrucciones por pantalla.\n");
+    printf("(Presiona Ctrl+D en Linux/Mac o Ctrl+Z en Windows para salir)\n\n");
     while (yylex() != 0){
     }
+    printf("\nAnalisis finalizado. Saliendo del programa...\n");
     return 0;
 }
 
