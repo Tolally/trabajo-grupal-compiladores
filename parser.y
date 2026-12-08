@@ -5,6 +5,9 @@
 #include <string>
 #include <map>
 #include <iostream>
+#include <fstream>
+#include <vector>
+#include <algorithm>
 
 int  yylex();
 void yyerror(const char *s);
@@ -56,21 +59,73 @@ void fijarRellenoId(char *id) {
     fijarRelleno(it->second.num != 0);
 }
 
-/* AQUI se dibujara de verdad mas adelante (SVG, SDL, etc.) */
+/* ---------- Salida grafica: SVG que se reescribe en cada figura ---------- */
+const int ANCHO = 800, ALTO = 600;
+std::vector<std::string> figuras;   // elementos SVG dibujados hasta ahora
+
+// Nombre del color BLOCK -> color SVG
+std::string colorSVG(const std::string &c) {
+    if (c == "rojo")     return "#ff0000";
+    if (c == "verde")    return "#00a000";
+    if (c == "azul")     return "#4472c4";
+    if (c == "amarillo") return "#ffd700";
+    if (c == "blanco")   return "#bbbbbb";  // gris claro para que se vea sobre el fondo blanco
+    return "#000000";                       // color por defecto: negro
+}
+
+// Reescribe salida.svg y salida.html (el .html se recarga solo cada 1 s)
+void guardarSVG() {
+    std::string svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + std::to_string(ANCHO) +
+                      "\" height=\"" + std::to_string(ALTO) + "\">\n" +
+                      "<rect width=\"100%\" height=\"100%\" fill=\"white\" stroke=\"#999\"/>\n";
+    for (auto &f : figuras) svg += f + "\n";
+    svg += "</svg>\n";
+
+    std::ofstream a("salida.svg");  a << svg;
+    std::ofstream b("salida.html");
+    b << "<!DOCTYPE html><html><head><meta charset=\"utf-8\">"
+         "<meta http-equiv=\"refresh\" content=\"1\"><title>BLOCK</title></head>"
+         "<body style=\"margin:10px\">" << svg << "</body></html>\n";
+}
+
+void iniciarSVG() { figuras.clear(); guardarSVG(); }
+
+// Atributos de relleno/borde segun el estado actual
+std::string estilo() {
+    std::string c = colorSVG(colorActual);
+    return "fill=\"" + (rellenoActual ? c : std::string("none")) +
+           "\" stroke=\"" + c + "\" stroke-width=\"3\"";
+}
+
 void dibujarLinea(int a, int b, int c, int d) {
     printf("-> linea (%d,%d)-(%d,%d) color=%s\n", a, b, c, d, colorActual.c_str());
+    figuras.push_back("<line x1=\"" + std::to_string(a) + "\" y1=\"" + std::to_string(b) +
+                      "\" x2=\"" + std::to_string(c) + "\" y2=\"" + std::to_string(d) +
+                      "\" stroke=\"" + colorSVG(colorActual) + "\" stroke-width=\"3\"/>");
+    guardarSVG();
 }
 void dibujarCuadro(int a, int b, int c, int d) {
     printf("-> cuadro (%d,%d)-(%d,%d) color=%s relleno=%s\n", a, b, c, d,
            colorActual.c_str(), rellenoActual ? "si" : "no");
+    figuras.push_back("<rect x=\"" + std::to_string(std::min(a, c)) + "\" y=\"" + std::to_string(std::min(b, d)) +
+                      "\" width=\"" + std::to_string(std::abs(c - a)) + "\" height=\"" + std::to_string(std::abs(d - b)) +
+                      "\" " + estilo() + "/>");
+    guardarSVG();
 }
 void dibujarRedondo(int a, int b, int r) {
     printf("-> circulo centro=(%d,%d) radio=%d color=%s relleno=%s\n", a, b, r,
            colorActual.c_str(), rellenoActual ? "si" : "no");
+    figuras.push_back("<circle cx=\"" + std::to_string(a) + "\" cy=\"" + std::to_string(b) +
+                      "\" r=\"" + std::to_string(r) + "\" " + estilo() + "/>");
+    guardarSVG();
 }
 void dibujarTriangulo(int a, int b, int c, int d, int e, int f) {
     printf("-> triangulo (%d,%d) (%d,%d) (%d,%d) color=%s relleno=%s\n", a, b, c, d, e, f,
            colorActual.c_str(), rellenoActual ? "si" : "no");
+    figuras.push_back("<polygon points=\"" + std::to_string(a) + "," + std::to_string(b) + " " +
+                      std::to_string(c) + "," + std::to_string(d) + " " +
+                      std::to_string(e) + "," + std::to_string(f) + "\" " + estilo() + "/>");
+    guardarSVG();
 }
 %}
 
@@ -94,7 +149,7 @@ void dibujarTriangulo(int a, int b, int c, int d, int e, int f) {
 
 %%
 
-prog      : DIBUJAR { printf("== inicio del dibujo ==\n"); }
+prog      : DIBUJAR { printf("== inicio del dibujo ==\n"); iniciarSVG(); }
             inst_list FIN { printf("== fin del dibujo ==\n"); }
           ;
 
