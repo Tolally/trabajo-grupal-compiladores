@@ -1,0 +1,1 @@
+dibujar color(rojo) relleno(no) cuadro(50,50,200,150) asignar C=azul asignar A=50 color(C) asignar B=si relleno(B) redondo(200,100,A) fin

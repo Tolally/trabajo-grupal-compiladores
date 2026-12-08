@@ -3,10 +3,13 @@ Tarea compiladores 2do semestre 2026
 
 ## Ejecucion
 
-```
-flex testing.l
+Archivo ejemplo.txt posee ejemplo de ejecucion
 
-g++ lex.yy.c
-
-./a.out
 ```
+make
+
+./block
+
+```
+
+make clean para limpiar archivos

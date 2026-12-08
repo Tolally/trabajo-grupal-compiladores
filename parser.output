@@ -1,0 +1,868 @@
+Grammar
+
+    0 $accept: prog $end
+
+    1 $@1: ε
+
+    2 prog: DIBUJAR $@1 inst_list FIN
+
+    3 inst_list: inst_list inst
+    4          | inst
+
+    5 inst: inst_asig
+    6     | inst_dib
+    7     | inst_set
+
+    8 inst_asig: ASIGNAR ID '=' var_asig
+
+    9 inst_dib: LINEA '(' C ',' C ',' C ',' C ')'
+   10         | CUADRO '(' C ',' C ',' C ',' C ')'
+   11         | REDONDO '(' C ',' C ',' C ')'
+   12         | TRIANGULO '(' C ',' C ',' C ',' C ',' C ',' C ')'
+
+   13 inst_set: COLOR '(' ROJO ')'
+   14         | COLOR '(' VERDE ')'
+   15         | COLOR '(' AZUL ')'
+   16         | COLOR '(' AMARILLO ')'
+   17         | COLOR '(' BLANCO ')'
+   18         | COLOR '(' ID ')'
+   19         | RELLENO '(' B ')'
+   20         | RELLENO '(' ID ')'
+
+   21 var_asig: colores
+   22         | ENTERO
+   23         | bool
+
+   24 B: bool
+
+   25 C: ENTERO
+   26  | ID
+
+   27 bool: SI
+   28     | NO
+
+   29 colores: ROJO
+   30        | VERDE
+   31        | AZUL
+   32        | AMARILLO
+   33        | BLANCO
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '(' (40) 9 10 11 12 13 14 15 16 17 18 19 20
+    ')' (41) 9 10 11 12 13 14 15 16 17 18 19 20
+    ',' (44) 9 10 11 12
+    '=' (61) 8
+    error (256)
+    DIBUJAR (258) 2
+    FIN (259) 2
+    LINEA (260) 9
+    CUADRO (261) 10
+    REDONDO (262) 11
+    TRIANGULO (263) 12
+    COLOR (264) 13 14 15 16 17 18
+    RELLENO (265) 19 20
+    ASIGNAR (266) 8
+    ROJO (267) 13 29
+    VERDE (268) 14 30
+    AZUL (269) 15 31
+    AMARILLO (270) 16 32
+    BLANCO (271) 17 33
+    SI (272) 27
+    NO (273) 28
+    ENTERO <num> (274) 22 25
+    ID <str> (275) 8 18 20 26
+
+
+Nonterminals, with rules where they appear
+
+    $accept (25)
+        on left: 0
+    prog (26)
+        on left: 2
+        on right: 0
+    $@1 (27)
+        on left: 1
+        on right: 2
+    inst_list (28)
+        on left: 3 4
+        on right: 2 3
+    inst (29)
+        on left: 5 6 7
+        on right: 3 4
+    inst_asig (30)
+        on left: 8
+        on right: 5
+    inst_dib (31)
+        on left: 9 10 11 12
+        on right: 6
+    inst_set (32)
+        on left: 13 14 15 16 17 18 19 20
+        on right: 7
+    var_asig <val> (33)
+        on left: 21 22 23
+        on right: 8
+    B <num> (34)
+        on left: 24
+        on right: 19
+    C <num> (35)
+        on left: 25 26
+        on right: 9 10 11 12
+    bool <num> (36)
+        on left: 27 28
+        on right: 23 24
+    colores <cstr> (37)
+        on left: 29 30 31 32 33
+        on right: 21
+
+
+State 0
+
+    0 $accept: • prog $end
+
+    DIBUJAR  shift, and go to state 1
+
+    prog  go to state 2
+
+
+State 1
+
+    2 prog: DIBUJAR • $@1 inst_list FIN
+
+    $default  reduce using rule 1 ($@1)
+
+    $@1  go to state 3
+
+
+State 2
+
+    0 $accept: prog • $end
+
+    $end  shift, and go to state 4
+
+
+State 3
+
+    2 prog: DIBUJAR $@1 • inst_list FIN
+
+    LINEA      shift, and go to state 5
+    CUADRO     shift, and go to state 6
+    REDONDO    shift, and go to state 7
+    TRIANGULO  shift, and go to state 8
+    COLOR      shift, and go to state 9
+    RELLENO    shift, and go to state 10
+    ASIGNAR    shift, and go to state 11
+
+    inst_list  go to state 12
+    inst       go to state 13
+    inst_asig  go to state 14
+    inst_dib   go to state 15
+    inst_set   go to state 16
+
+
+State 4
+
+    0 $accept: prog $end •
+
+    $default  accept
+
+
+State 5
+
+    9 inst_dib: LINEA • '(' C ',' C ',' C ',' C ')'
+
+    '('  shift, and go to state 17
+
+
+State 6
+
+   10 inst_dib: CUADRO • '(' C ',' C ',' C ',' C ')'
+
+    '('  shift, and go to state 18
+
+
+State 7
+
+   11 inst_dib: REDONDO • '(' C ',' C ',' C ')'
+
+    '('  shift, and go to state 19
+
+
+State 8
+
+   12 inst_dib: TRIANGULO • '(' C ',' C ',' C ',' C ',' C ',' C ')'
+
+    '('  shift, and go to state 20
+
+
+State 9
+
+   13 inst_set: COLOR • '(' ROJO ')'
+   14         | COLOR • '(' VERDE ')'
+   15         | COLOR • '(' AZUL ')'
+   16         | COLOR • '(' AMARILLO ')'
+   17         | COLOR • '(' BLANCO ')'
+   18         | COLOR • '(' ID ')'
+
+    '('  shift, and go to state 21
+
+
+State 10
+
+   19 inst_set: RELLENO • '(' B ')'
+   20         | RELLENO • '(' ID ')'
+
+    '('  shift, and go to state 22
+
+
+State 11
+
+    8 inst_asig: ASIGNAR • ID '=' var_asig
+
+    ID  shift, and go to state 23
+
+
+State 12
+
+    2 prog: DIBUJAR $@1 inst_list • FIN
+    3 inst_list: inst_list • inst
+
+    FIN        shift, and go to state 24
+    LINEA      shift, and go to state 5
+    CUADRO     shift, and go to state 6
+    REDONDO    shift, and go to state 7
+    TRIANGULO  shift, and go to state 8
+    COLOR      shift, and go to state 9
+    RELLENO    shift, and go to state 10
+    ASIGNAR    shift, and go to state 11
+
+    inst       go to state 25
+    inst_asig  go to state 14
+    inst_dib   go to state 15
+    inst_set   go to state 16
+
+
+State 13
+
+    4 inst_list: inst •
+
+    $default  reduce using rule 4 (inst_list)
+
+
+State 14
+
+    5 inst: inst_asig •
+
+    $default  reduce using rule 5 (inst)
+
+
+State 15
+
+    6 inst: inst_dib •
+
+    $default  reduce using rule 6 (inst)
+
+
+State 16
+
+    7 inst: inst_set •
+
+    $default  reduce using rule 7 (inst)
+
+
+State 17
+
+    9 inst_dib: LINEA '(' • C ',' C ',' C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 28
+
+
+State 18
+
+   10 inst_dib: CUADRO '(' • C ',' C ',' C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 29
+
+
+State 19
+
+   11 inst_dib: REDONDO '(' • C ',' C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 30
+
+
+State 20
+
+   12 inst_dib: TRIANGULO '(' • C ',' C ',' C ',' C ',' C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 31
+
+
+State 21
+
+   13 inst_set: COLOR '(' • ROJO ')'
+   14         | COLOR '(' • VERDE ')'
+   15         | COLOR '(' • AZUL ')'
+   16         | COLOR '(' • AMARILLO ')'
+   17         | COLOR '(' • BLANCO ')'
+   18         | COLOR '(' • ID ')'
+
+    ROJO      shift, and go to state 32
+    VERDE     shift, and go to state 33
+    AZUL      shift, and go to state 34
+    AMARILLO  shift, and go to state 35
+    BLANCO    shift, and go to state 36
+    ID        shift, and go to state 37
+
+
+State 22
+
+   19 inst_set: RELLENO '(' • B ')'
+   20         | RELLENO '(' • ID ')'
+
+    SI  shift, and go to state 38
+    NO  shift, and go to state 39
+    ID  shift, and go to state 40
+
+    B     go to state 41
+    bool  go to state 42
+
+
+State 23
+
+    8 inst_asig: ASIGNAR ID • '=' var_asig
+
+    '='  shift, and go to state 43
+
+
+State 24
+
+    2 prog: DIBUJAR $@1 inst_list FIN •
+
+    $default  reduce using rule 2 (prog)
+
+
+State 25
+
+    3 inst_list: inst_list inst •
+
+    $default  reduce using rule 3 (inst_list)
+
+
+State 26
+
+   25 C: ENTERO •
+
+    $default  reduce using rule 25 (C)
+
+
+State 27
+
+   26 C: ID •
+
+    $default  reduce using rule 26 (C)
+
+
+State 28
+
+    9 inst_dib: LINEA '(' C • ',' C ',' C ',' C ')'
+
+    ','  shift, and go to state 44
+
+
+State 29
+
+   10 inst_dib: CUADRO '(' C • ',' C ',' C ',' C ')'
+
+    ','  shift, and go to state 45
+
+
+State 30
+
+   11 inst_dib: REDONDO '(' C • ',' C ',' C ')'
+
+    ','  shift, and go to state 46
+
+
+State 31
+
+   12 inst_dib: TRIANGULO '(' C • ',' C ',' C ',' C ',' C ',' C ')'
+
+    ','  shift, and go to state 47
+
+
+State 32
+
+   13 inst_set: COLOR '(' ROJO • ')'
+
+    ')'  shift, and go to state 48
+
+
+State 33
+
+   14 inst_set: COLOR '(' VERDE • ')'
+
+    ')'  shift, and go to state 49
+
+
+State 34
+
+   15 inst_set: COLOR '(' AZUL • ')'
+
+    ')'  shift, and go to state 50
+
+
+State 35
+
+   16 inst_set: COLOR '(' AMARILLO • ')'
+
+    ')'  shift, and go to state 51
+
+
+State 36
+
+   17 inst_set: COLOR '(' BLANCO • ')'
+
+    ')'  shift, and go to state 52
+
+
+State 37
+
+   18 inst_set: COLOR '(' ID • ')'
+
+    ')'  shift, and go to state 53
+
+
+State 38
+
+   27 bool: SI •
+
+    $default  reduce using rule 27 (bool)
+
+
+State 39
+
+   28 bool: NO •
+
+    $default  reduce using rule 28 (bool)
+
+
+State 40
+
+   20 inst_set: RELLENO '(' ID • ')'
+
+    ')'  shift, and go to state 54
+
+
+State 41
+
+   19 inst_set: RELLENO '(' B • ')'
+
+    ')'  shift, and go to state 55
+
+
+State 42
+
+   24 B: bool •
+
+    $default  reduce using rule 24 (B)
+
+
+State 43
+
+    8 inst_asig: ASIGNAR ID '=' • var_asig
+
+    ROJO      shift, and go to state 56
+    VERDE     shift, and go to state 57
+    AZUL      shift, and go to state 58
+    AMARILLO  shift, and go to state 59
+    BLANCO    shift, and go to state 60
+    SI        shift, and go to state 38
+    NO        shift, and go to state 39
+    ENTERO    shift, and go to state 61
+
+    var_asig  go to state 62
+    bool      go to state 63
+    colores   go to state 64
+
+
+State 44
+
+    9 inst_dib: LINEA '(' C ',' • C ',' C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 65
+
+
+State 45
+
+   10 inst_dib: CUADRO '(' C ',' • C ',' C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 66
+
+
+State 46
+
+   11 inst_dib: REDONDO '(' C ',' • C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 67
+
+
+State 47
+
+   12 inst_dib: TRIANGULO '(' C ',' • C ',' C ',' C ',' C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 68
+
+
+State 48
+
+   13 inst_set: COLOR '(' ROJO ')' •
+
+    $default  reduce using rule 13 (inst_set)
+
+
+State 49
+
+   14 inst_set: COLOR '(' VERDE ')' •
+
+    $default  reduce using rule 14 (inst_set)
+
+
+State 50
+
+   15 inst_set: COLOR '(' AZUL ')' •
+
+    $default  reduce using rule 15 (inst_set)
+
+
+State 51
+
+   16 inst_set: COLOR '(' AMARILLO ')' •
+
+    $default  reduce using rule 16 (inst_set)
+
+
+State 52
+
+   17 inst_set: COLOR '(' BLANCO ')' •
+
+    $default  reduce using rule 17 (inst_set)
+
+
+State 53
+
+   18 inst_set: COLOR '(' ID ')' •
+
+    $default  reduce using rule 18 (inst_set)
+
+
+State 54
+
+   20 inst_set: RELLENO '(' ID ')' •
+
+    $default  reduce using rule 20 (inst_set)
+
+
+State 55
+
+   19 inst_set: RELLENO '(' B ')' •
+
+    $default  reduce using rule 19 (inst_set)
+
+
+State 56
+
+   29 colores: ROJO •
+
+    $default  reduce using rule 29 (colores)
+
+
+State 57
+
+   30 colores: VERDE •
+
+    $default  reduce using rule 30 (colores)
+
+
+State 58
+
+   31 colores: AZUL •
+
+    $default  reduce using rule 31 (colores)
+
+
+State 59
+
+   32 colores: AMARILLO •
+
+    $default  reduce using rule 32 (colores)
+
+
+State 60
+
+   33 colores: BLANCO •
+
+    $default  reduce using rule 33 (colores)
+
+
+State 61
+
+   22 var_asig: ENTERO •
+
+    $default  reduce using rule 22 (var_asig)
+
+
+State 62
+
+    8 inst_asig: ASIGNAR ID '=' var_asig •
+
+    $default  reduce using rule 8 (inst_asig)
+
+
+State 63
+
+   23 var_asig: bool •
+
+    $default  reduce using rule 23 (var_asig)
+
+
+State 64
+
+   21 var_asig: colores •
+
+    $default  reduce using rule 21 (var_asig)
+
+
+State 65
+
+    9 inst_dib: LINEA '(' C ',' C • ',' C ',' C ')'
+
+    ','  shift, and go to state 69
+
+
+State 66
+
+   10 inst_dib: CUADRO '(' C ',' C • ',' C ',' C ')'
+
+    ','  shift, and go to state 70
+
+
+State 67
+
+   11 inst_dib: REDONDO '(' C ',' C • ',' C ')'
+
+    ','  shift, and go to state 71
+
+
+State 68
+
+   12 inst_dib: TRIANGULO '(' C ',' C • ',' C ',' C ',' C ',' C ')'
+
+    ','  shift, and go to state 72
+
+
+State 69
+
+    9 inst_dib: LINEA '(' C ',' C ',' • C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 73
+
+
+State 70
+
+   10 inst_dib: CUADRO '(' C ',' C ',' • C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 74
+
+
+State 71
+
+   11 inst_dib: REDONDO '(' C ',' C ',' • C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 75
+
+
+State 72
+
+   12 inst_dib: TRIANGULO '(' C ',' C ',' • C ',' C ',' C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 76
+
+
+State 73
+
+    9 inst_dib: LINEA '(' C ',' C ',' C • ',' C ')'
+
+    ','  shift, and go to state 77
+
+
+State 74
+
+   10 inst_dib: CUADRO '(' C ',' C ',' C • ',' C ')'
+
+    ','  shift, and go to state 78
+
+
+State 75
+
+   11 inst_dib: REDONDO '(' C ',' C ',' C • ')'
+
+    ')'  shift, and go to state 79
+
+
+State 76
+
+   12 inst_dib: TRIANGULO '(' C ',' C ',' C • ',' C ',' C ',' C ')'
+
+    ','  shift, and go to state 80
+
+
+State 77
+
+    9 inst_dib: LINEA '(' C ',' C ',' C ',' • C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 81
+
+
+State 78
+
+   10 inst_dib: CUADRO '(' C ',' C ',' C ',' • C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 82
+
+
+State 79
+
+   11 inst_dib: REDONDO '(' C ',' C ',' C ')' •
+
+    $default  reduce using rule 11 (inst_dib)
+
+
+State 80
+
+   12 inst_dib: TRIANGULO '(' C ',' C ',' C ',' • C ',' C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 83
+
+
+State 81
+
+    9 inst_dib: LINEA '(' C ',' C ',' C ',' C • ')'
+
+    ')'  shift, and go to state 84
+
+
+State 82
+
+   10 inst_dib: CUADRO '(' C ',' C ',' C ',' C • ')'
+
+    ')'  shift, and go to state 85
+
+
+State 83
+
+   12 inst_dib: TRIANGULO '(' C ',' C ',' C ',' C • ',' C ',' C ')'
+
+    ','  shift, and go to state 86
+
+
+State 84
+
+    9 inst_dib: LINEA '(' C ',' C ',' C ',' C ')' •
+
+    $default  reduce using rule 9 (inst_dib)
+
+
+State 85
+
+   10 inst_dib: CUADRO '(' C ',' C ',' C ',' C ')' •
+
+    $default  reduce using rule 10 (inst_dib)
+
+
+State 86
+
+   12 inst_dib: TRIANGULO '(' C ',' C ',' C ',' C ',' • C ',' C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 87
+
+
+State 87
+
+   12 inst_dib: TRIANGULO '(' C ',' C ',' C ',' C ',' C • ',' C ')'
+
+    ','  shift, and go to state 88
+
+
+State 88
+
+   12 inst_dib: TRIANGULO '(' C ',' C ',' C ',' C ',' C ',' • C ')'
+
+    ENTERO  shift, and go to state 26
+    ID      shift, and go to state 27
+
+    C  go to state 89
+
+
+State 89
+
+   12 inst_dib: TRIANGULO '(' C ',' C ',' C ',' C ',' C ',' C • ')'
+
+    ')'  shift, and go to state 90
+
+
+State 90
+
+   12 inst_dib: TRIANGULO '(' C ',' C ',' C ',' C ',' C ',' C ')' •
+
+    $default  reduce using rule 12 (inst_dib)

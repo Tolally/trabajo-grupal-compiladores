@@ -746,27 +746,27 @@ do_action:	/* This label is used only to access EOF actions. */
 case 1:
 YY_RULE_SETUP
 #line 9 "testing.l"
-{printf("%s Palabra Reservada \n", yytext);}
+{printf("%s: Palabra Reservada \n", yytext);}
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
 #line 10 "testing.l"
-{printf("%s Identificador\n", yytext);}
+{printf("%s: Identificador\n", yytext);}
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
 #line 11 "testing.l"
-{printf("%s Constante Entera\n", yytext);}
+{printf("%s: Constante Entera\n", yytext);}
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
 #line 12 "testing.l"
-{printf("%s Simbolo\n", yytext);}
+{printf("%s: Simbolo\n", yytext);}
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
 #line 14 "testing.l"
-{printf("%s Error Lexico (Palabra invalida)\n", yytext);}
+{printf("%s: Error Lexico (Palabra invalida)\n", yytext);}
 	YY_BREAK
 case 6:
 /* rule 6 can match eol */
@@ -777,7 +777,7 @@ YY_RULE_SETUP
 case 7:
 YY_RULE_SETUP
 #line 16 "testing.l"
-{printf("%s Entrada Invalida\n", yytext);}
+{printf("%s: Entrada Invalida\n", yytext);}
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
