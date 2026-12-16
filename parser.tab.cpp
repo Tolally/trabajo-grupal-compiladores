@@ -97,7 +97,7 @@ std::map<std::string, Valor> tabla;
 std::string colorActual  = "negro";
 bool        rellenoActual = false;
 
-/* ---------- Helpers ---------- */
+/* ---------- Funciones Helpers ---------- */
 int valorEntero(char *id) {
     auto it = tabla.find(id);
     if (it == tabla.end()){ 

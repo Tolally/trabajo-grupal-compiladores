@@ -1,3 +1,10 @@
+/*
+------- INTEGRANTES -----
+Adolfo Cañoles 
+Eduardo Montecinos
+Matías Toledo
+*/
+
 %{
 #include <cstdio>
 #include <cstdlib>

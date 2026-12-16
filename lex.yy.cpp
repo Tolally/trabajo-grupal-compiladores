@@ -658,12 +658,18 @@ char *yytext;
 /* %% [3.0] static declarations conditional on mode switches go here */
 #line 1 "scanner.l"
 #line 2 "scanner.l"
+/*
+------- INTEGRANTES -----
+Adolfo Cañoles 
+Eduardo Montecinos
+Matías Toledo
+*/
 #include <cstdlib>
 #include <cstring>
 #include <cstdio>
 #include "parser.tab.hpp"
-#line 666 "lex.yy.cpp"
-#line 667 "lex.yy.cpp"
+#line 672 "lex.yy.cpp"
+#line 673 "lex.yy.cpp"
 
 #define INITIAL 0
 
@@ -916,9 +922,9 @@ YY_DECL {
 	/* open scope of user declarationns */
 	{
 /* %% [4.0] user's declarations go here */
-#line 13 "scanner.l"
+#line 19 "scanner.l"
 
-#line 922 "lex.yy.cpp"
+#line 928 "lex.yy.cpp"
 
 		while ( /*CONSTCOND*/1 ) {		/* loops until end-of-file is reached */
 
@@ -1013,157 +1019,157 @@ YY_DECL {
 	case 1:
 YY_RULE_SETUP
 
-#line 14 "scanner.l"
+#line 20 "scanner.l"
 { return DIBUJAR; }
-#line 1019 "lex.yy.cpp"
+#line 1025 "lex.yy.cpp"
 	YY_BREAK
 	case 2:
 YY_RULE_SETUP
 
-#line 15 "scanner.l"
+#line 21 "scanner.l"
 { return FIN; }
-#line 1026 "lex.yy.cpp"
+#line 1032 "lex.yy.cpp"
 	YY_BREAK
 	case 3:
 YY_RULE_SETUP
 
-#line 16 "scanner.l"
+#line 22 "scanner.l"
 { return LINEA; }
-#line 1033 "lex.yy.cpp"
+#line 1039 "lex.yy.cpp"
 	YY_BREAK
 	case 4:
 YY_RULE_SETUP
 
-#line 17 "scanner.l"
+#line 23 "scanner.l"
 { return CUADRO; }
-#line 1040 "lex.yy.cpp"
+#line 1046 "lex.yy.cpp"
 	YY_BREAK
 	case 5:
 YY_RULE_SETUP
 
-#line 18 "scanner.l"
+#line 24 "scanner.l"
 { return REDONDO; }
-#line 1047 "lex.yy.cpp"
+#line 1053 "lex.yy.cpp"
 	YY_BREAK
 	case 6:
 YY_RULE_SETUP
 
-#line 19 "scanner.l"
+#line 25 "scanner.l"
 { return TRIANGULO; }
-#line 1054 "lex.yy.cpp"
+#line 1060 "lex.yy.cpp"
 	YY_BREAK
 	case 7:
 YY_RULE_SETUP
 
-#line 20 "scanner.l"
+#line 26 "scanner.l"
 { return COLOR; }
-#line 1061 "lex.yy.cpp"
+#line 1067 "lex.yy.cpp"
 	YY_BREAK
 	case 8:
 YY_RULE_SETUP
 
-#line 21 "scanner.l"
+#line 27 "scanner.l"
 { return RELLENO; }
-#line 1068 "lex.yy.cpp"
+#line 1074 "lex.yy.cpp"
 	YY_BREAK
 	case 9:
 YY_RULE_SETUP
 
-#line 22 "scanner.l"
+#line 28 "scanner.l"
 { return ASIGNAR; }
-#line 1075 "lex.yy.cpp"
+#line 1081 "lex.yy.cpp"
 	YY_BREAK
 	case 10:
 YY_RULE_SETUP
 
-#line 24 "scanner.l"
+#line 30 "scanner.l"
 { return ROJO; }
-#line 1082 "lex.yy.cpp"
+#line 1088 "lex.yy.cpp"
 	YY_BREAK
 	case 11:
 YY_RULE_SETUP
 
-#line 25 "scanner.l"
+#line 31 "scanner.l"
 { return VERDE; }
-#line 1089 "lex.yy.cpp"
+#line 1095 "lex.yy.cpp"
 	YY_BREAK
 	case 12:
 YY_RULE_SETUP
 
-#line 26 "scanner.l"
+#line 32 "scanner.l"
 { return AZUL; }
-#line 1096 "lex.yy.cpp"
+#line 1102 "lex.yy.cpp"
 	YY_BREAK
 	case 13:
 YY_RULE_SETUP
 
-#line 27 "scanner.l"
+#line 33 "scanner.l"
 { return AMARILLO; }
-#line 1103 "lex.yy.cpp"
+#line 1109 "lex.yy.cpp"
 	YY_BREAK
 	case 14:
 YY_RULE_SETUP
 
-#line 28 "scanner.l"
+#line 34 "scanner.l"
 { return BLANCO; }
-#line 1110 "lex.yy.cpp"
+#line 1116 "lex.yy.cpp"
 	YY_BREAK
 	case 15:
 YY_RULE_SETUP
 
-#line 29 "scanner.l"
+#line 35 "scanner.l"
 { return SI; }
-#line 1117 "lex.yy.cpp"
+#line 1123 "lex.yy.cpp"
 	YY_BREAK
 	case 16:
 YY_RULE_SETUP
 
-#line 30 "scanner.l"
+#line 36 "scanner.l"
 { return NO; }
-#line 1124 "lex.yy.cpp"
+#line 1130 "lex.yy.cpp"
 	YY_BREAK
 	case 17:
 YY_RULE_SETUP
 
-#line 32 "scanner.l"
+#line 38 "scanner.l"
 { yylval.str = strdup(yytext); return ID; }
-#line 1131 "lex.yy.cpp"
+#line 1137 "lex.yy.cpp"
 	YY_BREAK
 	case 18:
 YY_RULE_SETUP
 
-#line 33 "scanner.l"
+#line 39 "scanner.l"
 { yylval.num = atoi(yytext); return ENTERO; }
-#line 1138 "lex.yy.cpp"
+#line 1144 "lex.yy.cpp"
 	YY_BREAK
 	case 19:
 YY_RULE_SETUP
 
-#line 34 "scanner.l"
+#line 40 "scanner.l"
 { return yytext[0]; }
-#line 1145 "lex.yy.cpp"
+#line 1151 "lex.yy.cpp"
 	YY_BREAK
 	case 20:
 /* rule 20 can match eol */
 YY_RULE_SETUP
 
-#line 36 "scanner.l"
-{ /* ignorar espacios */ }
-#line 1153 "lex.yy.cpp"
+#line 42 "scanner.l"
+{ /* para ignorar espacios */ }
+#line 1159 "lex.yy.cpp"
 	YY_BREAK
 	case 21:
 YY_RULE_SETUP
 
-#line 37 "scanner.l"
+#line 43 "scanner.l"
 { printf("Error lexico: palabra invalida '%s'\n", yytext); }
-#line 1160 "lex.yy.cpp"
+#line 1166 "lex.yy.cpp"
 	YY_BREAK
 	case 22:
 YY_RULE_SETUP
 
-#line 38 "scanner.l"
+#line 44 "scanner.l"
 { printf("Error lexico: caracter invalido '%s'\n", yytext); }
-#line 1167 "lex.yy.cpp"
+#line 1173 "lex.yy.cpp"
 	YY_BREAK
 	case 23:
 /* rule 23 can match eol */
@@ -1171,7 +1177,7 @@ YY_RULE_SETUP
 
 ECHO;
 	YY_BREAK
-#line 1175 "lex.yy.cpp"
+#line 1181 "lex.yy.cpp"
 	case YY_STATE_EOF(INITIAL):
 		yyterminate();
 
@@ -2269,6 +2275,6 @@ void yyfree (void * ptr ) {
 			free( (char *) ptr );	/* see yyrealloc() for (char *) cast */
 }
 
-#line 39 "scanner.l"
+#line 45 "scanner.l"
 
 
