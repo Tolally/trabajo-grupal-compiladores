@@ -27,11 +27,17 @@ std::map<std::string, Valor> tabla;
 std::string colorActual  = "negro";
 bool        rellenoActual = false;
 
-/* ---------- Helpers ---------- */
+/* ---------- Funciones Helpers ---------- */
 int valorEntero(char *id) {
     auto it = tabla.find(id);
-    if (it == tabla.end())          { printf("Error: '%s' no esta definido\n", id); return 0; }
-    if (it->second.tipo != T_ENTERO){ printf("Error: '%s' no es un entero\n", id);  return 0; }
+    if (it == tabla.end()){ 
+        printf("Error: '%s' no esta definido\n", id); 
+        return 0; 
+    }
+    if (it->second.tipo != T_ENTERO){ 
+        printf("Error: '%s' no es un entero\n", id);  
+        return 0; 
+    }
     return it->second.num;
 }
 
@@ -42,8 +48,14 @@ void fijarColor(const std::string &c) {
 
 void fijarColorId(char *id) {
     auto it = tabla.find(id);
-    if (it == tabla.end())           { printf("Error: '%s' no esta definido\n", id); return; }
-    if (it->second.tipo != T_COLOR)  { printf("Error: '%s' no es un color\n", id);   return; }
+    if (it == tabla.end()){ 
+        printf("Error: '%s' no esta definido\n", id); 
+        return; 
+    }
+    if (it->second.tipo != T_COLOR){ 
+        printf("Error: '%s' no es un color\n", id);   
+        return; 
+    }
     fijarColor(it->second.txt);
 }
 
@@ -54,8 +66,14 @@ void fijarRelleno(bool b) {
 
 void fijarRellenoId(char *id) {
     auto it = tabla.find(id);
-    if (it == tabla.end())          { printf("Error: '%s' no esta definido\n", id); return; }
-    if (it->second.tipo != T_BOOL)  { printf("Error: '%s' no es si/no\n", id);       return; }
+    if (it == tabla.end()) { 
+        printf("Error: '%s' no esta definido\n", id); 
+        return; 
+    }
+    if (it->second.tipo != T_BOOL){ 
+        printf("Error: '%s' no es si/no\n", id);       
+        return; 
+    }
     fijarRelleno(it->second.num != 0);
 }
 

@@ -32,7 +32,7 @@
 #define FLEX_SCANNER
 #define YY_FLEX_MAJOR_VERSION 2
 #define YY_FLEX_MINOR_VERSION 7
-#define YY_FLEX_SUBMINOR_VERSION 15
+#define YY_FLEX_SUBMINOR_VERSION 20
 #if YY_FLEX_SUBMINOR_VERSION > 0
 #define FLEX_BETA
 #endif
@@ -57,6 +57,7 @@ extern int fileno(FILE *);
 #include <string.h>
 #include <errno.h>
 #include <stdlib.h>
+#include <limits.h>
 
 /* end standard C headers. */
 
@@ -661,8 +662,8 @@ char *yytext;
 #include <cstring>
 #include <cstdio>
 #include "parser.tab.hpp"
-#line 665 "lex.yy.cpp"
 #line 666 "lex.yy.cpp"
+#line 667 "lex.yy.cpp"
 
 #define INITIAL 0
 
@@ -787,15 +788,19 @@ static void yynoreturn yypanic (const char* msg ) {
 
 /* Legacy interface */
 #ifndef YY_INPUT
-#define YY_INPUT(buf,result,max_size) do {result = yyread(buf, max_size );} while (0)
+#define YY_INPUT(buf,result,max_size) do {result = yyread(buf, (size_t) (max_size) );} while (0)
 
 /* Input comes from yyin, so a buffer without a FILE has nothing to read. */
 #define YY_INPUT_IS_OURS 1
+#endif
 
 /* Gets input and stuffs it into "buf".  number of characters read, or YY_NULL,
  * is returned in "result".
+ * yyFlexLexer::yyread must be defined even if not used because it's declared
+ * virtual in FlexLexer.h
  */
 
+#ifdef YY_INPUT_IS_OURS
 static int yyread(char *buf, size_t max_size ) {
 
 	int result;
@@ -813,7 +818,7 @@ static int yyread(char *buf, size_t max_size ) {
 		if ( c == EOF && ferror( yyin ) ) {
 			YY_FATAL_ERROR( "input in flex scanner failed" );
 		}
-		result = n;
+		result = (int) n;
 	} else {
 		errno=0;
 		while ( (result = (int) fread(buf, 1, (yy_size_t) max_size, yyin)) == 0 && ferror(yyin)) {
@@ -828,9 +833,10 @@ static int yyread(char *buf, size_t max_size ) {
 
 	 return result;
 }
+
 #endif
 
-/* No semi-colon after return; correct usage is to write "yyterminate();" -
+/* No semicolon after return; correct usage is to write "yyterminate();" -
  * we don't want an extra ';' after the "return" because that will cause
  * some compilers to complain about unreachable statements.
  */
@@ -912,7 +918,7 @@ YY_DECL {
 /* %% [4.0] user's declarations go here */
 #line 13 "scanner.l"
 
-#line 916 "lex.yy.cpp"
+#line 922 "lex.yy.cpp"
 
 		while ( /*CONSTCOND*/1 ) {		/* loops until end-of-file is reached */
 
@@ -1009,133 +1015,133 @@ YY_RULE_SETUP
 
 #line 14 "scanner.l"
 { return DIBUJAR; }
-#line 1013 "lex.yy.cpp"
+#line 1019 "lex.yy.cpp"
 	YY_BREAK
 	case 2:
 YY_RULE_SETUP
 
 #line 15 "scanner.l"
 { return FIN; }
-#line 1020 "lex.yy.cpp"
+#line 1026 "lex.yy.cpp"
 	YY_BREAK
 	case 3:
 YY_RULE_SETUP
 
 #line 16 "scanner.l"
 { return LINEA; }
-#line 1027 "lex.yy.cpp"
+#line 1033 "lex.yy.cpp"
 	YY_BREAK
 	case 4:
 YY_RULE_SETUP
 
 #line 17 "scanner.l"
 { return CUADRO; }
-#line 1034 "lex.yy.cpp"
+#line 1040 "lex.yy.cpp"
 	YY_BREAK
 	case 5:
 YY_RULE_SETUP
 
 #line 18 "scanner.l"
 { return REDONDO; }
-#line 1041 "lex.yy.cpp"
+#line 1047 "lex.yy.cpp"
 	YY_BREAK
 	case 6:
 YY_RULE_SETUP
 
 #line 19 "scanner.l"
 { return TRIANGULO; }
-#line 1048 "lex.yy.cpp"
+#line 1054 "lex.yy.cpp"
 	YY_BREAK
 	case 7:
 YY_RULE_SETUP
 
 #line 20 "scanner.l"
 { return COLOR; }
-#line 1055 "lex.yy.cpp"
+#line 1061 "lex.yy.cpp"
 	YY_BREAK
 	case 8:
 YY_RULE_SETUP
 
 #line 21 "scanner.l"
 { return RELLENO; }
-#line 1062 "lex.yy.cpp"
+#line 1068 "lex.yy.cpp"
 	YY_BREAK
 	case 9:
 YY_RULE_SETUP
 
 #line 22 "scanner.l"
 { return ASIGNAR; }
-#line 1069 "lex.yy.cpp"
+#line 1075 "lex.yy.cpp"
 	YY_BREAK
 	case 10:
 YY_RULE_SETUP
 
 #line 24 "scanner.l"
 { return ROJO; }
-#line 1076 "lex.yy.cpp"
+#line 1082 "lex.yy.cpp"
 	YY_BREAK
 	case 11:
 YY_RULE_SETUP
 
 #line 25 "scanner.l"
 { return VERDE; }
-#line 1083 "lex.yy.cpp"
+#line 1089 "lex.yy.cpp"
 	YY_BREAK
 	case 12:
 YY_RULE_SETUP
 
 #line 26 "scanner.l"
 { return AZUL; }
-#line 1090 "lex.yy.cpp"
+#line 1096 "lex.yy.cpp"
 	YY_BREAK
 	case 13:
 YY_RULE_SETUP
 
 #line 27 "scanner.l"
 { return AMARILLO; }
-#line 1097 "lex.yy.cpp"
+#line 1103 "lex.yy.cpp"
 	YY_BREAK
 	case 14:
 YY_RULE_SETUP
 
 #line 28 "scanner.l"
 { return BLANCO; }
-#line 1104 "lex.yy.cpp"
+#line 1110 "lex.yy.cpp"
 	YY_BREAK
 	case 15:
 YY_RULE_SETUP
 
 #line 29 "scanner.l"
 { return SI; }
-#line 1111 "lex.yy.cpp"
+#line 1117 "lex.yy.cpp"
 	YY_BREAK
 	case 16:
 YY_RULE_SETUP
 
 #line 30 "scanner.l"
 { return NO; }
-#line 1118 "lex.yy.cpp"
+#line 1124 "lex.yy.cpp"
 	YY_BREAK
 	case 17:
 YY_RULE_SETUP
 
 #line 32 "scanner.l"
 { yylval.str = strdup(yytext); return ID; }
-#line 1125 "lex.yy.cpp"
+#line 1131 "lex.yy.cpp"
 	YY_BREAK
 	case 18:
 YY_RULE_SETUP
 
 #line 33 "scanner.l"
 { yylval.num = atoi(yytext); return ENTERO; }
-#line 1132 "lex.yy.cpp"
+#line 1138 "lex.yy.cpp"
 	YY_BREAK
 	case 19:
 YY_RULE_SETUP
 
 #line 34 "scanner.l"
 { return yytext[0]; }
-#line 1139 "lex.yy.cpp"
+#line 1145 "lex.yy.cpp"
 	YY_BREAK
 	case 20:
 /* rule 20 can match eol */
@@ -1143,21 +1149,21 @@ YY_RULE_SETUP
 
 #line 36 "scanner.l"
 { /* ignorar espacios */ }
-#line 1147 "lex.yy.cpp"
+#line 1153 "lex.yy.cpp"
 	YY_BREAK
 	case 21:
 YY_RULE_SETUP
 
 #line 37 "scanner.l"
 { printf("Error lexico: palabra invalida '%s'\n", yytext); }
-#line 1154 "lex.yy.cpp"
+#line 1160 "lex.yy.cpp"
 	YY_BREAK
 	case 22:
 YY_RULE_SETUP
 
 #line 38 "scanner.l"
 { printf("Error lexico: caracter invalido '%s'\n", yytext); }
-#line 1161 "lex.yy.cpp"
+#line 1167 "lex.yy.cpp"
 	YY_BREAK
 	case 23:
 /* rule 23 can match eol */
@@ -1165,7 +1171,7 @@ YY_RULE_SETUP
 
 ECHO;
 	YY_BREAK
-#line 1169 "lex.yy.cpp"
+#line 1175 "lex.yy.cpp"
 	case YY_STATE_EOF(INITIAL):
 		yyterminate();
 
@@ -1995,10 +2001,10 @@ yybuffer yy_scan_buffer  (char * base, yy_size_t  size )
 {
 	yybuffer b;
 	
-	if ( size < 2 ||
+	if ( size < 2 || size > (size_t) INT_MAX ||
 	     base[size-2] != YY_END_OF_BUFFER_CHAR ||
 	     base[size-1] != YY_END_OF_BUFFER_CHAR ) {
-		/* They forgot to leave room for the EOB's. */
+		/* The size must fit in an int and include both EOB characters. */
 		return NULL;
 	}
 	b = (yybuffer) yyalloc( sizeof( *b )  );
@@ -2033,7 +2039,7 @@ yybuffer yy_scan_string (const char * yystr )
 {
 	size_t len = strlen( yystr );
 	
-	if ( (size_t) (int) len != len ) {
+	if ( len > (size_t) (INT_MAX - 2) ) {
 		YY_FATAL_ERROR( "string too long for yy_scan_string()" );
 	}
 	return yy_scan_bytes( yystr, (int) len );
@@ -2054,6 +2060,9 @@ yybuffer yy_scan_bytes  (const char * yybytes, int  _yybytes_len ) {
 	
 	if ( _yybytes_len < 0 ) {
 		YY_FATAL_ERROR( "negative length in yy_scan_bytes()" );
+	}
+	if ( _yybytes_len > INT_MAX - 2 ) {
+		YY_FATAL_ERROR( "length too large in yy_scan_bytes()" );
 	}
 	/* Get memory for full buffer, including space for trailing EOB's. */
 	n = (yy_size_t) _yybytes_len + 2;

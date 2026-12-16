@@ -97,11 +97,17 @@ std::map<std::string, Valor> tabla;
 std::string colorActual  = "negro";
 bool        rellenoActual = false;
 
-/* ---------- Helpers (aqui puedes ir agregando cosas) ---------- */
+/* ---------- Helpers ---------- */
 int valorEntero(char *id) {
     auto it = tabla.find(id);
-    if (it == tabla.end())          { printf("Error: '%s' no esta definido\n", id); return 0; }
-    if (it->second.tipo != T_ENTERO){ printf("Error: '%s' no es un entero\n", id);  return 0; }
+    if (it == tabla.end()){ 
+        printf("Error: '%s' no esta definido\n", id); 
+        return 0; 
+    }
+    if (it->second.tipo != T_ENTERO){ 
+        printf("Error: '%s' no es un entero\n", id);  
+        return 0; 
+    }
     return it->second.num;
 }
 
@@ -112,8 +118,14 @@ void fijarColor(const std::string &c) {
 
 void fijarColorId(char *id) {
     auto it = tabla.find(id);
-    if (it == tabla.end())           { printf("Error: '%s' no esta definido\n", id); return; }
-    if (it->second.tipo != T_COLOR)  { printf("Error: '%s' no es un color\n", id);   return; }
+    if (it == tabla.end()){ 
+        printf("Error: '%s' no esta definido\n", id); 
+        return; 
+    }
+    if (it->second.tipo != T_COLOR){ 
+        printf("Error: '%s' no es un color\n", id);   
+        return; 
+    }
     fijarColor(it->second.txt);
 }
 
@@ -124,8 +136,14 @@ void fijarRelleno(bool b) {
 
 void fijarRellenoId(char *id) {
     auto it = tabla.find(id);
-    if (it == tabla.end())          { printf("Error: '%s' no esta definido\n", id); return; }
-    if (it->second.tipo != T_BOOL)  { printf("Error: '%s' no es si/no\n", id);       return; }
+    if (it == tabla.end()) { 
+        printf("Error: '%s' no esta definido\n", id); 
+        return; 
+    }
+    if (it->second.tipo != T_BOOL){ 
+        printf("Error: '%s' no es si/no\n", id);       
+        return; 
+    }
     fijarRelleno(it->second.num != 0);
 }
 
@@ -198,7 +216,7 @@ void dibujarTriangulo(int a, int b, int c, int d, int e, int f) {
     guardarSVG();
 }
 
-#line 202 "parser.tab.cpp"
+#line 220 "parser.tab.cpp"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -651,10 +669,10 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_uint8 yyrline[] =
 {
-       0,   152,   152,   152,   156,   157,   160,   161,   162,   165,
-     173,   175,   177,   179,   184,   185,   186,   187,   188,   189,
-     190,   191,   194,   195,   196,   199,   202,   203,   206,   207,
-     210,   211,   212,   213,   214
+       0,   170,   170,   170,   174,   175,   178,   179,   180,   183,
+     191,   193,   195,   197,   202,   203,   204,   205,   206,   207,
+     208,   209,   212,   213,   214,   217,   220,   221,   224,   225,
+     228,   229,   230,   231,   232
 };
 #endif
 
@@ -1266,179 +1284,179 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* $@1: %empty  */
-#line 152 "parser.y"
+#line 170 "parser.y"
                     { printf("== inicio del dibujo ==\n"); iniciarSVG(); }
-#line 1272 "parser.tab.cpp"
+#line 1290 "parser.tab.cpp"
     break;
 
   case 3: /* prog: DIBUJAR $@1 inst_list FIN  */
-#line 153 "parser.y"
+#line 171 "parser.y"
                           { printf("== fin del dibujo ==\n"); }
-#line 1278 "parser.tab.cpp"
+#line 1296 "parser.tab.cpp"
     break;
 
   case 9: /* inst_asig: ASIGNAR ID '=' var_asig  */
-#line 166 "parser.y"
+#line 184 "parser.y"
               {
                   tabla[(yyvsp[-2].str)] = *(yyvsp[0].val);
                   printf("-> %s asignado\n", (yyvsp[-2].str));
                   delete (yyvsp[0].val); free((yyvsp[-2].str));
               }
-#line 1288 "parser.tab.cpp"
-    break;
-
-  case 10: /* inst_dib: LINEA '(' C ',' C ',' C ',' C ')'  */
-#line 174 "parser.y"
-              { dibujarLinea((yyvsp[-7].num), (yyvsp[-5].num), (yyvsp[-3].num), (yyvsp[-1].num)); }
-#line 1294 "parser.tab.cpp"
-    break;
-
-  case 11: /* inst_dib: CUADRO '(' C ',' C ',' C ',' C ')'  */
-#line 176 "parser.y"
-              { dibujarCuadro((yyvsp[-7].num), (yyvsp[-5].num), (yyvsp[-3].num), (yyvsp[-1].num)); }
-#line 1300 "parser.tab.cpp"
-    break;
-
-  case 12: /* inst_dib: REDONDO '(' C ',' C ',' C ')'  */
-#line 178 "parser.y"
-              { dibujarRedondo((yyvsp[-5].num), (yyvsp[-3].num), (yyvsp[-1].num)); }
 #line 1306 "parser.tab.cpp"
     break;
 
-  case 13: /* inst_dib: TRIANGULO '(' C ',' C ',' C ',' C ',' C ',' C ')'  */
-#line 180 "parser.y"
-              { dibujarTriangulo((yyvsp[-11].num), (yyvsp[-9].num), (yyvsp[-7].num), (yyvsp[-5].num), (yyvsp[-3].num), (yyvsp[-1].num)); }
+  case 10: /* inst_dib: LINEA '(' C ',' C ',' C ',' C ')'  */
+#line 192 "parser.y"
+              { dibujarLinea((yyvsp[-7].num), (yyvsp[-5].num), (yyvsp[-3].num), (yyvsp[-1].num)); }
 #line 1312 "parser.tab.cpp"
     break;
 
-  case 14: /* inst_set: COLOR '(' ROJO ')'  */
-#line 184 "parser.y"
-                                    { fijarColor("rojo"); }
+  case 11: /* inst_dib: CUADRO '(' C ',' C ',' C ',' C ')'  */
+#line 194 "parser.y"
+              { dibujarCuadro((yyvsp[-7].num), (yyvsp[-5].num), (yyvsp[-3].num), (yyvsp[-1].num)); }
 #line 1318 "parser.tab.cpp"
     break;
 
-  case 15: /* inst_set: COLOR '(' VERDE ')'  */
-#line 185 "parser.y"
-                                    { fijarColor("verde"); }
+  case 12: /* inst_dib: REDONDO '(' C ',' C ',' C ')'  */
+#line 196 "parser.y"
+              { dibujarRedondo((yyvsp[-5].num), (yyvsp[-3].num), (yyvsp[-1].num)); }
 #line 1324 "parser.tab.cpp"
     break;
 
-  case 16: /* inst_set: COLOR '(' AZUL ')'  */
-#line 186 "parser.y"
-                                    { fijarColor("azul"); }
+  case 13: /* inst_dib: TRIANGULO '(' C ',' C ',' C ',' C ',' C ',' C ')'  */
+#line 198 "parser.y"
+              { dibujarTriangulo((yyvsp[-11].num), (yyvsp[-9].num), (yyvsp[-7].num), (yyvsp[-5].num), (yyvsp[-3].num), (yyvsp[-1].num)); }
 #line 1330 "parser.tab.cpp"
     break;
 
-  case 17: /* inst_set: COLOR '(' AMARILLO ')'  */
-#line 187 "parser.y"
-                                    { fijarColor("amarillo"); }
+  case 14: /* inst_set: COLOR '(' ROJO ')'  */
+#line 202 "parser.y"
+                                    { fijarColor("rojo"); }
 #line 1336 "parser.tab.cpp"
     break;
 
-  case 18: /* inst_set: COLOR '(' BLANCO ')'  */
-#line 188 "parser.y"
-                                    { fijarColor("blanco"); }
+  case 15: /* inst_set: COLOR '(' VERDE ')'  */
+#line 203 "parser.y"
+                                    { fijarColor("verde"); }
 #line 1342 "parser.tab.cpp"
     break;
 
-  case 19: /* inst_set: COLOR '(' ID ')'  */
-#line 189 "parser.y"
-                                    { fijarColorId((yyvsp[-1].str)); free((yyvsp[-1].str)); }
+  case 16: /* inst_set: COLOR '(' AZUL ')'  */
+#line 204 "parser.y"
+                                    { fijarColor("azul"); }
 #line 1348 "parser.tab.cpp"
     break;
 
-  case 20: /* inst_set: RELLENO '(' B ')'  */
-#line 190 "parser.y"
-                                    { fijarRelleno((yyvsp[-1].num) != 0); }
+  case 17: /* inst_set: COLOR '(' AMARILLO ')'  */
+#line 205 "parser.y"
+                                    { fijarColor("amarillo"); }
 #line 1354 "parser.tab.cpp"
     break;
 
-  case 21: /* inst_set: RELLENO '(' ID ')'  */
-#line 191 "parser.y"
-                                    { fijarRellenoId((yyvsp[-1].str)); free((yyvsp[-1].str)); }
+  case 18: /* inst_set: COLOR '(' BLANCO ')'  */
+#line 206 "parser.y"
+                                    { fijarColor("blanco"); }
 #line 1360 "parser.tab.cpp"
     break;
 
-  case 22: /* var_asig: colores  */
-#line 194 "parser.y"
-                      { (yyval.val) = new Valor{T_COLOR,  0,  (yyvsp[0].cstr)}; }
+  case 19: /* inst_set: COLOR '(' ID ')'  */
+#line 207 "parser.y"
+                                    { fijarColorId((yyvsp[-1].str)); free((yyvsp[-1].str)); }
 #line 1366 "parser.tab.cpp"
     break;
 
-  case 23: /* var_asig: ENTERO  */
-#line 195 "parser.y"
-                      { (yyval.val) = new Valor{T_ENTERO, (yyvsp[0].num), ""}; }
+  case 20: /* inst_set: RELLENO '(' B ')'  */
+#line 208 "parser.y"
+                                    { fijarRelleno((yyvsp[-1].num) != 0); }
 #line 1372 "parser.tab.cpp"
     break;
 
-  case 24: /* var_asig: bool  */
-#line 196 "parser.y"
-                      { (yyval.val) = new Valor{T_BOOL,   (yyvsp[0].num), ""}; }
+  case 21: /* inst_set: RELLENO '(' ID ')'  */
+#line 209 "parser.y"
+                                    { fijarRellenoId((yyvsp[-1].str)); free((yyvsp[-1].str)); }
 #line 1378 "parser.tab.cpp"
     break;
 
-  case 25: /* B: bool  */
-#line 199 "parser.y"
-                      { (yyval.num) = (yyvsp[0].num); }
+  case 22: /* var_asig: colores  */
+#line 212 "parser.y"
+                      { (yyval.val) = new Valor{T_COLOR,  0,  (yyvsp[0].cstr)}; }
 #line 1384 "parser.tab.cpp"
     break;
 
-  case 26: /* C: ENTERO  */
-#line 202 "parser.y"
-                      { (yyval.num) = (yyvsp[0].num); }
+  case 23: /* var_asig: ENTERO  */
+#line 213 "parser.y"
+                      { (yyval.val) = new Valor{T_ENTERO, (yyvsp[0].num), ""}; }
 #line 1390 "parser.tab.cpp"
     break;
 
-  case 27: /* C: ID  */
-#line 203 "parser.y"
-                      { (yyval.num) = valorEntero((yyvsp[0].str)); free((yyvsp[0].str)); }
+  case 24: /* var_asig: bool  */
+#line 214 "parser.y"
+                      { (yyval.val) = new Valor{T_BOOL,   (yyvsp[0].num), ""}; }
 #line 1396 "parser.tab.cpp"
     break;
 
-  case 28: /* bool: SI  */
-#line 206 "parser.y"
-                      { (yyval.num) = 1; }
+  case 25: /* B: bool  */
+#line 217 "parser.y"
+                      { (yyval.num) = (yyvsp[0].num); }
 #line 1402 "parser.tab.cpp"
     break;
 
-  case 29: /* bool: NO  */
-#line 207 "parser.y"
-                      { (yyval.num) = 0; }
+  case 26: /* C: ENTERO  */
+#line 220 "parser.y"
+                      { (yyval.num) = (yyvsp[0].num); }
 #line 1408 "parser.tab.cpp"
     break;
 
-  case 30: /* colores: ROJO  */
-#line 210 "parser.y"
-                      { (yyval.cstr) = "rojo"; }
+  case 27: /* C: ID  */
+#line 221 "parser.y"
+                      { (yyval.num) = valorEntero((yyvsp[0].str)); free((yyvsp[0].str)); }
 #line 1414 "parser.tab.cpp"
     break;
 
-  case 31: /* colores: VERDE  */
-#line 211 "parser.y"
-                      { (yyval.cstr) = "verde"; }
+  case 28: /* bool: SI  */
+#line 224 "parser.y"
+                      { (yyval.num) = 1; }
 #line 1420 "parser.tab.cpp"
     break;
 
-  case 32: /* colores: AZUL  */
-#line 212 "parser.y"
-                      { (yyval.cstr) = "azul"; }
+  case 29: /* bool: NO  */
+#line 225 "parser.y"
+                      { (yyval.num) = 0; }
 #line 1426 "parser.tab.cpp"
     break;
 
-  case 33: /* colores: AMARILLO  */
-#line 213 "parser.y"
-                      { (yyval.cstr) = "amarillo"; }
+  case 30: /* colores: ROJO  */
+#line 228 "parser.y"
+                      { (yyval.cstr) = "rojo"; }
 #line 1432 "parser.tab.cpp"
     break;
 
-  case 34: /* colores: BLANCO  */
-#line 214 "parser.y"
-                      { (yyval.cstr) = "blanco"; }
+  case 31: /* colores: VERDE  */
+#line 229 "parser.y"
+                      { (yyval.cstr) = "verde"; }
 #line 1438 "parser.tab.cpp"
     break;
 
+  case 32: /* colores: AZUL  */
+#line 230 "parser.y"
+                      { (yyval.cstr) = "azul"; }
+#line 1444 "parser.tab.cpp"
+    break;
 
-#line 1442 "parser.tab.cpp"
+  case 33: /* colores: AMARILLO  */
+#line 231 "parser.y"
+                      { (yyval.cstr) = "amarillo"; }
+#line 1450 "parser.tab.cpp"
+    break;
+
+  case 34: /* colores: BLANCO  */
+#line 232 "parser.y"
+                      { (yyval.cstr) = "blanco"; }
+#line 1456 "parser.tab.cpp"
+    break;
+
+
+#line 1460 "parser.tab.cpp"
 
       default: break;
     }
@@ -1631,7 +1649,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 217 "parser.y"
+#line 235 "parser.y"
 
 
 void yyerror(const char *s) {

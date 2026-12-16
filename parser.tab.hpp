@@ -45,7 +45,7 @@
 extern int yydebug;
 #endif
 /* "%code requires" blocks.  */
-#line 132 "parser.y"
+#line 150 "parser.y"
  struct Valor; 
 
 #line 52 "parser.tab.hpp"
@@ -85,7 +85,7 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 134 "parser.y"
+#line 152 "parser.y"
 
     int         num;
     char       *str;

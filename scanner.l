@@ -33,7 +33,7 @@ no                      { return NO; }
 {DIGITO}+               { yylval.num = atoi(yytext); return ENTERO; }
 [(),=]                  { return yytext[0]; }
 
-[ \t\r\n]+              { /* ignorar espacios */ }
+[ \t\r\n]+              { /* para ignorar espacios */ }
 [a-zA-Z0-9]+            { printf("Error lexico: palabra invalida '%s'\n", yytext); }
 .                       { printf("Error lexico: caracter invalido '%s'\n", yytext); }
 %%
